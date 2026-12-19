@@ -1,5 +1,13 @@
 # OpenVAT – Vertex Animation Toolkit for Blender
 
+OpenVAT is a free Blender extension that bakes animated Geometry Nodes, modifiers and simulations into vertex animation textures for playback in Unity, Unreal Engine and Godot.
+
+Use it when the mesh deforms but its vertex count, vertex order and face corners stay consistent. Blender evaluates the node tree and drivers at each frame. The engine shader plays back the resulting poses.
+
+[Install from Blender Extensions](https://extensions.blender.org/add-ons/openvat/) or search for **OpenVAT** in **Preferences → Get Extensions**.
+
+[Technical guide](https://openvat.org/guide) · [Engine setup](https://openvat.org/integrations) · [Roadmap](https://openvat.org/roadmap)
+
 **Author:** Luke Stilson  
 **Version:** 1.1.2  
 **Blender Compatibility:** 4.2.0+ and 5.x (backwards compatible). Please report any issues with 5.x, or issues with previous versions that may arise from these updates.  
@@ -44,7 +52,7 @@ https://youtu.be/xoLxKinzBwI
 **OpenVAT** is a Blender add-on that encodes Vertex Animation Textures (VATs) directly from animated geometry. Designed for real-time engine export (Unity, Unreal, Godot), it supports:
 - Frame-based geometry capture via Geometry Nodes.
 - Packed or separate normal texture output.
-- Custom attribute encoding (up to three float point attributes into R, G, B).
+- Custom attribute encoding (up to three floating-point attributes into R, G, B).
 - High-quality PNG or EXR export.
 - Auto-setup preview scene and cleanup.
 - Verified extension on the Blender Extensions platform.
@@ -52,7 +60,6 @@ https://youtu.be/xoLxKinzBwI
 Curious to know more about VATs in general and how this add-on was created? Check out my overview video:
 https://www.youtube.com/watch?v=eTBuDbZxwFg
 
-OpenVAT targets technical artists, shader developers, and studios aiming to bridge Blender simulations, procedural animation, or geometry nodes with performant in-engine playback.
 
 ## Key Concepts
 
