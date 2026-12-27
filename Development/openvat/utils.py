@@ -347,6 +347,9 @@ def get_virtual_ripped_vertex_count(obj):
 # Best working approximations for output size based on realized data available
 
 def calculate_optimal_vat_resolution(num_vertices, num_frames):
+    if num_vertices <= 0 or num_frames <= 0:
+        return None
+
     def next_power_of_2(x):
         return 1 if x <= 1 else 2**math.ceil(math.log2(x))
 
@@ -357,28 +360,32 @@ def calculate_optimal_vat_resolution(num_vertices, num_frames):
             val *= 2
 
     best = None
-    best_area = float('inf')
+    best_score = (True, float('inf'))
 
     for width in powers_of_two():
         num_wraps = math.ceil(num_vertices / width)
         height_unrounded = num_frames * num_wraps
-        height = next_power_of_2(height_unrounded)
+        height = max(4, next_power_of_2(height_unrounded))
+        if height > 65536:  # Blender render resolution limit
+            continue
 
         log2_width = math.log2(width)
         log2_height = math.log2(height)
 
-        if abs(log2_width - log2_height) > 1:
-            continue  # Skip if too far from square
-
-        area = width * height
-        if area < best_area:
+        # Prefer existing near-square layouts, but allow a rectangular layout
+        # if no near-square layout can represent this animation.
+        score = (abs(log2_width - log2_height) > 1, width * height)
+        if score < best_score:
             best = (width, height, num_wraps)
-            best_area = area
+            best_score = score
 
     return best
 
 
 def calculate_packed_vat_resolution(num_vertices, num_frames):
+    if num_vertices <= 0 or num_frames <= 0:
+        return None
+
     def next_pow2(n):
         return 2 ** math.ceil(math.log2(n))
 
@@ -389,25 +396,24 @@ def calculate_packed_vat_resolution(num_vertices, num_frames):
             v *= 2
 
     best = None
-    best_area = float('inf')
+    best_score = (True, float('inf'))
 
     for width in powers_of_two():
         num_wraps = math.ceil(num_vertices / width)
 
         pos_height = num_wraps * num_frames
         norm_height = num_wraps * num_frames
-        total_height = next_pow2(pos_height + norm_height)
+        total_height = max(4, next_pow2(pos_height + norm_height))
+        if total_height > 65536:  # Blender render resolution limit
+            continue
 
         log_w = math.log2(width)
         log_h = math.log2(total_height)
 
-        if abs(log_w - log_h) > 1:
-            continue
-
-        area = width * total_height
-        if area < best_area:
+        score = (abs(log_w - log_h) > 1, width * total_height)
+        if score < best_score:
             best = (width, total_height, num_wraps)
-            best_area = area
+            best_score = score
 
     return best
 
